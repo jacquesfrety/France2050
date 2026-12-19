@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>France 2050 : à vous de diriger</title>
+<meta name="claude:search" content="Jeu de gestion énergétique en ligne façon city-builder : on dirige la France de 2025 à 2050 en tours de 5 ans, avec un budget, pour la rendre indépendante du pétrole et du gaz en construisant réacteurs, éoliennes, solaire et stockage, et en électrifiant les usages ou en misant sur la sobriété, face à des crises et à la popularité. Une carte de l'Hexagone se remplit d'icônes. Un second onglet calcule ce que la France devrait produire si tout le monde vivait comme soi, comparé aux trajectoires RTE 2050.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3eeea);--mute:light-dark(#666,#a89f99);--line:light-dark(#e4e1dd,#2d2521);--soft:light-dark(#f5f3f1,#1c1512);--red:light-dark(#ff4a1c,#ff6a40);--ok:light-dark(#111,#f3eeea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tw" viewBox="0 0 20 24"><path d="M3.5 23.3C5.6 16.5 6 10.5 4.6 6.2h10.8C14 10.5 14.4 16.5 16.5 23.3Z"/><path d="M7 4.2c0-1.6 1.5-2.6 3-2.1 1-1.4 3.6-1 3.8 1 1.4-.1 2.2 1.4 1.4 2.4H7.6c-.4 0-.6-.6-.6-1.3Z" opacity=".55"/></symbol>
+<symbol id="wd" viewBox="0 0 20 24"><path d="M9.2 9h1.6l.9 14.5H8.3z"/><path d="M9.4 8.6 10 .8l.6 7.8zM9.3 9.6 2.6 13.6l-.5-.9 7-4zM10.7 9.6l6.7 4 .5-.9-7-4z"/><circle cx="10" cy="9" r="1.6"/></symbol>
+<symbol id="sl" viewBox="0 0 20 24"><path d="M1.5 15.5 5.5 7h13l-4 8.5z"/><path d="M9.2 15.5h1.6V21H9.2z"/><path d="M5.5 21h9v1.5h-9z"/></symbol>
+<symbol id="i-ev" viewBox="0 0 24 24"><path d="M12 2.5 1.5 21h21zM11 9h2v6h-2zm0 7.5h2v2h-2z" fill-rule="evenodd"/></symbol>
+<symbol id="i-en" viewBox="0 0 24 24"><path d="M13.5 2 4.5 14h6l-1 8 9-12h-6z"/></symbol>
+<symbol id="i-eu" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm0 2a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z"/><path d="M14.8 8.6a3.6 3.6 0 0 0-5.6 1.6H14v1.4H8.9v.8H14v1.4H9.2a3.6 3.6 0 0 0 5.6 1.6l.9 1.2a5.1 5.1 0 0 1-8.1-2.8H6.4v-1.4h1v-.8h-1v-1.4h1.2a5.1 5.1 0 0 1 8.1-2.8z"/></symbol>
+<symbol id="i-co" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.7-8.9A6.5 6.5 0 0 1 18.6 9a5 5 0 0 1-.6 10z"/></symbol>
+<symbol id="i-so" viewBox="0 0 24 24"><path d="M2.5 11.5 12 3l9.5 8.5H19V21h-5v-6h-4v6H5v-9.5z"/></symbol>
+<symbol id="i-sa" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.7 12 21 12 21z"/></symbol>
+<symbol id="i-cl" viewBox="0 0 24 24"><path d="M10 4a2 2 0 0 1 4 0v9.6a4.5 4.5 0 1 1-4 0z"/><path d="M16 5h3v1.5h-3zm0 3h3v1.5h-3zm0 3h3v1.5h-3z"/></symbol>
+<symbol id="i-op" viewBox="0 0 24 24"><path d="M4 3.5h16A1.5 1.5 0 0 1 21.5 5v10a1.5 1.5 0 0 1-1.5 1.5h-9.5L5 21v-4.5H4A1.5 1.5 0 0 1 2.5 15V5A1.5 1.5 0 0 1 4 3.5z"/></symbol>
+<symbol id="i-tro" viewBox="0 0 24 24"><path d="M7 3h10v2h3.5v2.5A4.5 4.5 0 0 1 16.6 12 5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 7.4 12 4.5 4.5 0 0 1 3.5 7.5V5H7zm0 4H5.5v.5A2.5 2.5 0 0 0 7.1 9.8 6 6 0 0 1 7 9zm10 0v2c0 .3 0 .5-.1.8a2.5 2.5 0 0 0 1.6-2.3V7z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 2.5h2V4h11l-2.5 4.5L18 13H7v8.5H5z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-3.5 5L7 8.5 10.5 12 7 15.5 8.5 17l3.5-3.5 3.5 3.5 1.5-1.5-3.5-3.5L17 8.5 15.5 7 12 10.5z"/></symbol>
+<symbol id="bt" viewBox="0 0 20 24"><path d="M5 5.5h10a1.5 1.5 0 0 1 1.5 1.5v14A1.5 1.5 0 0 1 15 22.5H5A1.5 1.5 0 0 1 3.5 21V7A1.5 1.5 0 0 1 5 5.5zM7.5 2.5h5v2h-5z"/></symbol>
+</svg>
+<nav class="tabs wrap" aria-label="Modes"><a href="#diriger" data-v="jeu">Diriger la France</a><a href="#mon-mode-de-vie" data-v="moi">Mon mode de vie</a></nav>
+
+<style>
+.tabs{display:flex;gap:4px;padding-top:12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs a{padding:12px 14px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+.g1{padding-block:22px 4px}
+.g1 h1{font-size:clamp(34px,5.5vw,52px)}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0 22px}
+.dash div{background:var(--bg);padding:10px 12px}
+.dash span{display:block;font-size:13px;color:var(--mute)}
+.dash b{display:block;font:800 34px/1.05 "Sofia Sans Condensed",sans-serif}
+.dash i{font-style:normal;font-size:13px;color:var(--mute)}
+.dash i.bad{color:var(--red)}
+@media(max-width:760px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.dash b{font-size:26px}}
+.gmain{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"map side" "info side";gap:8px 32px;padding-bottom:40px;align-items:start}
+.gmap{grid-area:map}.ginfo{grid-area:info}#side{grid-area:side}
+@media(max-width:899px){.gmain{grid-template-columns:minmax(0,1fr);grid-template-areas:"map" "side" "info";gap:20px}}
+#map{width:100%;height:auto;display:block;max-height:62vh}
+.sea{fill:light-dark(#dcecf7,#0f2230)}
+.land{fill:var(--soft);stroke:var(--ink);stroke-width:2}
+.m{fill:currentColor;color:var(--ink)}
+.m.n{color:var(--red)}
+.m.c{color:var(--red);fill:none;stroke:currentColor;stroke-width:1.3}
+.m.off{color:var(--mute);fill:none;stroke:currentColor;stroke-width:1.1;opacity:.7}
+.yr{font:800 44px "Sofia Sans Condensed",sans-serif;fill:var(--ink)}
+.ml{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:6px 0 18px}
+.ml span{display:flex;align-items:center;gap:5px}
+.ml svg{width:14px;height:17px}
+.gh{font:800 26px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 8px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.brow .bar{height:20px}
+.brow .bar i.v{background:var(--red)}
+.brow .bar i.f{background:var(--mute)}
+.bnote{font-size:14px;margin:6px 0 20px}
+.log h4{font:800 22px "Sofia Sans Condensed",sans-serif;margin:16px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+.log h4:first-child{border:0;margin-top:0;padding-top:0}
+.log p{margin:0 0 8px;font-size:14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.log .li{width:20px;height:20px;fill:currentColor;color:var(--mute);margin-top:1px}
+.log .ev .li{color:var(--red)}
+.log .op .li,.log .eu .li{color:var(--ink)}
+.log b{font-weight:600}
+.hist{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.hist th,.hist td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.hist th{color:var(--mute);font-weight:600}
+.srcs{border-top:1px solid var(--line);padding-block:18px 40px;font-size:15px}
+.srcs summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.srcs h4{margin:14px 0 6px}.srcs ul{padding-left:20px;margin:0}.srcs li{margin-bottom:6px}.srcs a{color:var(--ink)}
+.card{border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-bottom:8px}
+.card.on{border-color:var(--ink)}
+.card h4{margin:0;font-size:16px}
+.card p{margin:0;font-size:13px;color:var(--mute)}
+.card .cst{font-size:13px;font-weight:600;color:var(--ink)}
+.stp{display:flex;align-items:center;gap:6px;grid-row:1/4;grid-column:2}
+.xinfo{grid-column:1/-1;font-size:13px;margin-top:8px;padding:8px 10px;background:var(--soft);border-radius:6px;display:grid;gap:4px}
+.xinfo .w{color:var(--red)}
+.fb{position:relative;height:10px;background:var(--bg);border-radius:5px;margin:2px 0}
+.fb i{display:block;height:100%;background:var(--red);border-radius:5px}
+.fb span{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--ink)}
+.prog{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-top:8px;font-size:13px;align-items:center}
+.prog .pb{grid-column:1/-1;grid-row:2;display:flex;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--ink)}
+.prog .pb i.add{background:var(--red)}
+.prog b{white-space:nowrap}
+.prog em{grid-column:1/-1;font-style:normal;color:var(--mute)}
+.stp button{width:44px;height:44px;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:6px;font-size:22px;line-height:1}
+.stp button:disabled{opacity:.25;cursor:default}
+.stp output{min-width:1.2em;text-align:center;font-weight:600;font-size:18px}
+.go{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cta{background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px 20px;min-height:48px;font-weight:600;font-size:17px}
+.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:12px 18px;min-height:48px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center}
+.intro p{margin:0 0 12px}
+.intro ul{padding-left:20px;margin:0 0 18px;font-size:15px}
+.verd{font:800 clamp(30px,4vw,42px)/1.05 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+.verd.ok{color:var(--ink)}.verd.ko{color:var(--red)}
+:root{--good:light-dark(#1d7a3b,#5ccf83);--mid:light-dark(#a35f00,#f2ad4e)}
+.res-b{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border-radius:12px;margin-bottom:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.res-b.good{--c:var(--good)}.res-b.mid{--c:var(--mid)}.res-b.bad{--c:var(--red)}
+.res-b .tro{width:64px;height:64px;fill:var(--c)}
+.res-b .gr{margin:0;font:800 34px/1 "Sofia Sans Condensed",sans-serif;color:var(--c)}
+.res-b .verd{font-size:24px;margin:6px 0 4px;color:var(--ink)}
+.res-b .gs{margin:0 0 10px}
+.stars{display:flex;flex-wrap:wrap;gap:6px 14px}
+.stars span{display:flex;align-items:center;gap:5px;font-weight:600;font-size:14px;color:var(--mute)}
+.stars svg{width:24px;height:24px;fill:none;stroke:var(--mute);stroke-width:1.5}
+.stars .on{color:var(--ink)}.stars .on svg{fill:var(--c);stroke:var(--c)}
+.rlist{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}
+.rlist li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}
+.ri{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--bg)}
+.good .ri{background:var(--good)}.mid .ri{background:var(--mid)}.bad .ri{background:var(--red)}
+.rn{display:block;font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:500px){.res-b{grid-template-columns:44px minmax(0,1fr)}.res-b .tro{width:44px;height:44px}}
+.lessons li{margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.small{font-size:13px;color:var(--mute)}
+.civ{margin-top:22px;padding:18px;border-radius:12px;background:var(--soft)}
+.civ p{margin:0 0 10px}
+.qs{margin:0 0 12px;padding-left:22px;display:grid;gap:6px}
+</style>
+<section id="v-jeu">
+ <div class="wrap">
+  <div class="g1"><h1>France 2050 : à vous de diriger</h1>
+  <p class="lede">Rendez la France indépendante du pétrole et du gaz d'ici 2050, sans faire tomber le gouvernement. Chaque tour dure 5 ans.</p></div>
+  <div class="dash" id="dash"></div>
+  <div class="gmain">
+   <div class="gmap">
+    <svg id="map" viewBox="0 0 400 380" role="img" aria-label="Carte de la France avec les moyens de production"></svg>
+    <div class="ml" id="ml"></div>
+   </div>
+   <div class="ginfo">
+    <h3 class="gh" id="balh">Électricité</h3>
+    <div id="bal"></div>
+    <h3 class="gh">Journal</h3>
+    <div class="log" id="log"></div>
+   </div>
+   <div id="side" aria-live="polite"></div>
+  </div>
+  <details class="srcs"><summary>D’où viennent les chiffres ? Sources et limites du jeu</summary>
+   <p>Ce jeu est une <b>estimation pédagogique</b>, pas un modèle scientifique validé. Les points de départ et les grandes tendances viennent de sources officielles. Les effets de chaque décision, les coûts, la popularité et les événements sont des <b>simplifications</b> réglées pour rendre le jeu jouable, en restant dans les bons ordres de grandeur.</p>
+   <h4>Données issues de sources publiques</h4>
+   <ul>
+    <li>Production d’électricité 2024 : nucléaire 361,7 TWh, hydraulique 75,1 TWh, éolien 46,6 TWh, solaire 23,3 TWh, total 536,5 TWh. <a href="https://assets.rte-france.com/analyse-et-donnees/2025-09/BE2024%20-%20Principaux%20R%C3%A9sultats.pdf">RTE, Bilan électrique 2024</a></li>
+    <li>Pétrole et gaz : environ 60 % de l’énergie finale consommée en France. RTE, d’après la Stratégie nationale bas carbone.</li>
+    <li>Trajectoires de consommation d’électricité en 2050 : 680, 810 et 920 TWh. <a href="https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques">RTE, Futurs énergétiques 2050</a> (actualisation 2026)</li>
+    <li>Réchauffement en France : +2 °C en 2030 et +2,7 °C en 2050 par rapport à l’ère préindustrielle (monde : +1,5 °C et +2 °C). <a href="https://www.ecologie.gouv.fr/politiques-publiques/trajectoire-rechauffement-reference-ladaptation-changement-climatique-tracc">Trajectoire de réchauffement de référence (TRACC)</a></li>
+    <li>Précarité énergétique : 11,5 % des ménages en 2024. <a href="https://www.ecologie.gouv.fr/politiques-publiques/collection-essentiels">Ministère de la Transition écologique (SDES)</a></li>
+    <li>Pollution de l’air : environ 40 000 décès par an attribués aux particules fines, venant notamment du trafic routier, du chauffage, de l’agriculture et de l’industrie. <a href="https://www.santepubliquefrance.fr/air/pollution-atmospherique-quels-sont-les-risques">Santé publique France</a></li>
+    <li>Empreinte carbone des Français en 2024 : 563 Mt CO₂ éq, dont 284 Mt importées, soit la moitié. <a href="https://www.statistiques.developpement-durable.gouv.fr/lempreinte-carbone-de-la-france-de-1990-2024">Insee et SDES</a></li>
+    <li>Réacteur EPR2 : 1,67 GW. Délai de construction de l’ordre de 10 ans ou plus.</li>
+   </ul>
+   <h4>Hypothèses simplifiées du jeu</h4>
+   <ul>
+    <li>Coûts de chaque action, budget de 80 Md€ par tour et part des économies réinjectée dans le budget.</li>
+    <li>Effet de chaque niveau d’action en TWh, et pourcentages de départ des logements, voitures, industrie et transports.</li>
+    <li>Facture d’importation (65 € par MWh de pétrole et gaz en moyenne) et CO₂ (0,26 Mt par TWh fossile).</li>
+    <li>Économie circulaire : −20 Mt d’émissions importées par niveau, 4 niveaux au maximum.</li>
+    <li>Popularité, événements, précarité énergétique future et décès évités : tendances plausibles, pas des prévisions.</li>
+    <li>Le jeu ne modélise pas l’hydrogène, la biomasse, les réseaux électriques ni les échanges européens en détail.</li>
+   </ul>
+   <p>Inspiré des travaux de Jean-Marc Jancovici, de Carbone 4 et du Shift Project. Ce jeu n’est lié à aucun parti politique.</p>
+  </details>
+ </div>
+</section>
+<div id="v-moi" hidden>
+
+<style>
+.hero{padding:28px 0 22px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.lede{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:22px}
+.big{font-size:clamp(64px,11vw,128px);color:var(--red);letter-spacing:-1px}
+.big small{font-size:.32em;color:var(--ink);margin-left:6px}
+.verdict{font-size:19px;font-weight:600;margin:4px 0 0}
+.sub{color:var(--mute);font-size:15px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px}
+.presets button:hover{background:var(--ink);color:var(--bg)}
+.cmp{margin:26px 0 30px}
+.cmp h3{font:800 clamp(24px,3.4vw,34px)/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 4px}
+.cmp h3 b{color:var(--red)}
+.cmp .u{font-size:14px;color:var(--mute);margin:0 0 14px}
+.grid{display:flex;flex-wrap:wrap;gap:4px}
+.ic{width:22px;height:26px;color:var(--ink);fill:currentColor}
+.ic.b{color:var(--mute);opacity:.55}
+.ic.x{color:var(--red)}
+.ic.e{color:var(--mute);opacity:.6;fill:none;stroke:currentColor;stroke-width:1.3}
+.lg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px}
+.lg span{display:flex;align-items:center;gap:8px}
+.lg .ic{width:16px;height:19px;flex:none}
+@media(max-width:760px){.top{grid-template-columns:1fr}.ic{width:15px;height:18px}.grid{gap:3px}}
+</style>
+<header class="hero"><div class="wrap">
+  <h1>Si toute la France vivait comme vous</h1>
+  <p class="lede">Réglez votre mode de vie. On le multiplie par 68 millions d'habitants et on regarde ce qu'il faudrait produire en électricité bas carbone pour vivre ainsi sans pétrole ni gaz, comparé aux trajectoires 2050 de RTE.</p>
+  <div class="top">
+    <div>
+      <div class="big"><span id="tot">–</span><small>TWh/an</small></div>
+      <p class="verdict" id="verdict"></p>
+      <p class="sub" id="persub"></p>
+    </div>
+    <div>
+      <p class="sub" style="margin:0 0 8px">Partir d'un profil :</p>
+      <div class="presets" id="presets"></div>
+    </div>
+  </div>
+  <div class="cmp"><h3 id="cmph"></h3><p class="u">1 icône = 1 réacteur EPR2, soit environ 11,7 TWh d'électricité par an (ou son équivalent en éolien et solaire)</p><div class="grid" id="cmp" role="img"></div><div class="lg" id="lg"></div></div>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;padding-block:30px 40px}
+.grp h2{font-size:28px;margin:0 0 12px}
+.grp{margin-bottom:30px}
+.q{margin-bottom:18px}
+.q label,.q .lb{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:6px}
+.q output{color:var(--red);font-weight:600;white-space:nowrap}
+.q .hint{font-size:13px;color:var(--mute);margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;font-weight:400;border:1.5px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.seg input:checked+label{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--red);outline-offset:2px}
+.res h2{font-size:30px;margin:0 0 6px}
+@media(min-width:900px){.res{position:sticky;top:16px;align-self:start}}
+@media(max-width:899px){.main{grid-template-columns:1fr}}
+.eq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:14px 0 26px}
+.eq div{background:var(--bg);padding:14px}
+.eq b{display:block;font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+.eq span{font-size:14px;color:var(--mute)}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar{display:flex;height:16px;background:var(--soft)}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.s{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.legend{font-size:13px;color:var(--mute);margin:4px 0 22px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin:0 4px 0 10px}
+.lev{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.lev b{color:var(--red)}
+.lev button{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:6px;padding:8px 14px;min-height:44px;flex:none}
+.lev button:hover{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;background:var(--soft);padding:12px 14px;border-left:4px solid var(--red);margin:14px 0}
+</style>
+<main class="wrap main">
+  <form id="form" onsubmit="return false"></form>
+  <section class="res" aria-live="polite">
+    <h2>Pour produire tout ça sans carbone</h2>
+    <p class="sub" style="margin:0">il faudrait, au choix, une seule de ces options :</p>
+    <div class="eq" id="eq"></div>
+    <h2>D'où vient votre part</h2>
+    <p class="sub" style="margin:0 0 8px" id="pp"></p>
+    <div id="rows"></div>
+    <p class="legend"><i style="background:var(--ok)"></i>électricité utilisée directement <i style="background:var(--red)"></i>électricité pour fabriquer des carburants de synthèse</p>
+    <div id="notes"></div>
+    <h2 style="margin-top:8px">Vos plus gros leviers</h2>
+    <div id="levers"></div>
+  </section>
+</main>
+
+<style>
+.hyp{border-top:1px solid var(--line);padding-block:28px 48px;font-size:15px;color:var(--mute)}
+.hyp summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.hyp ul{padding-left:20px}
+.hyp a{color:var(--ink)}
+</style>
+<footer class="wrap hyp">
+  <p><strong style="color:var(--ink)">Prototype.</strong> Ordres de grandeur simplifiés à but pédagogique, pas un calcul certifié.</p>
+  <details>
+    <summary>Hypothèses du calcul</summary>
+    <ul>
+      <li>Population : 68 millions. Socle commun non lié aux modes de vie individuels (services publics, fret, industrie lourde, pertes réseau) : 230 TWh, calé pour qu'un mode de vie moyen entièrement électrifié tombe près de la trajectoire médiane RTE.</li>
+      <li>Trajectoires RTE 2050 (actualisation déc. 2026) : 680 TWh (sobriété), 810 TWh (médiane), 920 TWh (réindustrialisation profonde). Production française 2024 : environ 540 TWh.</li>
+      <li>Chauffage : besoin de 220 / 130 / 70 / 35 kWh par m² et par an selon l'isolation. Pompe à chaleur COP 3 (eau chaude : 2,5). Gaz et fioul remplacés par du méthane ou du fioul de synthèse fabriqués à partir d'électricité (rendement global environ 50 % et 38 %). Bois : pas d'électricité, mais ressource limitée.</li>
+      <li>Zones : besoin de chauffage ×1,15 (Nord / Est), ×1 (Ouest / Centre), ×0,65 (Méditerranée), 0 (tropical). Climatisation utilisée « souvent » : 3 / 4 / 8 / 35 kWh d'électricité par m² et par an selon la zone ; « parfois » : 40 % de cette valeur.</li>
+      <li>Eau chaude : 800 kWh utiles par personne (750 en Méditerranée, 450 en climat tropical). Électricité spécifique (électroménager, éclairage, cuisson, numérique) : 1 100 kWh par personne.</li>
+      <li>Voiture : thermique 6,5 L/100 km, hybride 4,5 L/100 km, remplacés par du carburant de synthèse (rendement 45 %). Électrique : 18 kWh/100 km.</li>
+      <li>Avion : environ 240 kWh de kérosène par passager et par heure de vol, remplacé par du e-kérosène (rendement 40 %), soit environ 600 kWh d'électricité par heure. Durées A/R : 3 h, 7 h, 22 h.</li>
+      <li>Alimentation (machinisme, engrais via hydrogène, chaîne du froid) : 500 / 800 / 1 300 kWh. Achats de biens neufs : 700 / 1 400 / 2 500 kWh.</li>
+      <li>Équivalences : EPR2 de 1,67 GW à 80 % (environ 11,7 TWh/an), éolienne terrestre 3 MW à 25 %, éolienne en mer 15 MW à 40 %, solaire au sol environ 1 GWh par hectare et par an. Paris intra-muros : 105 km².</li>
+    </ul>
+    <p>Sources de cadrage : RTE, <a href="https://www.rte-france.com/analyses-tendances-et-prospectives/bilan-previsionnel-2050-futurs-energetiques">Futurs énergétiques 2050</a> ; ADEME, Base Empreinte ; travaux de Carbone 4 et du Shift Project.</p>
+  </details>
+</footer>
+</div>
+
+<script>
+{
+const POP=0.068, SOCLE=230, PROD24=540;
+const Q=[
+ ['Logement',[
+  {id:'zone',t:'Où habitez-vous ?',o:[['nord','France Nord / Est'],['ouest','France Ouest / Centre'],['sud','France méditerranéenne'],['tropical','Climat tropical (ex. Singapour)']],v:'ouest'},
+  {id:'surf',t:'Surface du logement',type:'range',min:15,max:250,step:5,v:90,u:' m²'},
+  {id:'occ',t:'Personnes dans le logement',type:'range',min:1,max:6,step:1,v:2,u:''},
+  {id:'iso',t:'Isolation',o:[['220','Passoire'],['130','Moyenne'],['70','Rénovée'],['35','BBC / neuf']],v:'130'},
+  {id:'chauf',t:'Chauffage et eau chaude',o:[['gaz','Gaz'],['fioul','Fioul'],['elec','Électrique (radiateurs, ballon)'],['pac','Pompe à chaleur'],['bois','Bois']],v:'gaz',h:' '},
+  {id:'clim',t:'Climatisation',o:[['0','Non'],['1','Parfois (chambres)'],['2','Souvent (tout le logement)']],v:'0'}]],
+ ['Déplacements',[
+  {id:'km',t:'Kilomètres en voiture par an',type:'range',min:0,max:30000,step:500,v:7000,u:' km',h:'Votre part : divisez par le nombre de passagers habituels. Moyenne française : environ 7 000 km.'},
+  {id:'veh',t:'Type de voiture',o:[['thermique','Thermique'],['hybride','Hybride'],['electrique','Électrique']],v:'thermique'},
+  {id:'court',t:'Vols court-courrier A/R par an',type:'range',min:0,max:10,step:1,v:1,u:'',h:'Ex. Paris–Nice, Paris–Barcelone'},
+  {id:'moyen',t:'Vols moyen-courrier A/R par an',type:'range',min:0,max:10,step:1,v:0,u:'',h:'Ex. Paris–Athènes, Paris–Marrakech'},
+  {id:'long',t:'Vols long-courrier A/R par an',type:'range',min:0,max:6,step:1,v:0,u:'',h:'Ex. Paris–New York, Paris–Singapour'}]],
+ ['Alimentation et achats',[
+  {id:'alim',t:'Alimentation',o:[['vegetal','Végétarienne'],['flexi','Peu de viande'],['viande','Viande presque tous les jours']],v:'viande'},
+  {id:'conso',t:'Achats de biens neufs',o:[['sobre','Sobre, occasion'],['moyen','Moyen'],['intensif','Beaucoup de neuf']],v:'moyen'}]]
+];
+const ALL=Q.flatMap(g=>g[1]);
+const PRE={
+ 'Français moyen aujourd\'hui':{zone:'ouest',surf:90,occ:2,iso:'130',chauf:'gaz',clim:'0',km:7000,veh:'thermique',court:1,moyen:0,long:0,alim:'viande',conso:'moyen'},
+ 'Même vie, tout électrifié':{zone:'ouest',surf:90,occ:2,iso:'130',chauf:'pac',clim:'0',km:7000,veh:'electrique',court:1,moyen:0,long:0,alim:'viande',conso:'moyen'},
+ 'Sobriété':{zone:'ouest',surf:70,occ:2,iso:'70',chauf:'pac',clim:'0',km:3000,veh:'electrique',court:0,moyen:0,long:0,alim:'flexi',conso:'sobre'},
+ 'Grand voyageur':{zone:'sud',surf:120,occ:2,iso:'130',chauf:'gaz',clim:'1',km:15000,veh:'thermique',court:3,moyen:2,long:2,alim:'viande',conso:'intensif'},
+ 'Expatrié en Asie':{zone:'tropical',surf:100,occ:3,iso:'130',chauf:'elec',clim:'2',km:3000,veh:'thermique',court:2,moyen:0,long:2,alim:'viande',conso:'moyen'}
+};
+const form=document.getElementById('form'),$=i=>document.getElementById(i);
+form.innerHTML=Q.map(([g,qs])=>`<div class="grp"><h2>${g}</h2>${qs.map(q=>q.o
+ ?`<div class="q" role="radiogroup" aria-label="${q.t}"><div class="lb">${q.t}</div><div class="seg">${q.o.map(([v,l])=>`<input type="radio" name="${q.id}" id="${q.id}-${v}" value="${v}"${v===q.v?' checked':''}><label for="${q.id}-${v}">${l}</label>`).join('')}</div>${q.h?`<div class="hint" id="${q.id}-h"></div>`:''}</div>`
+ :`<div class="q"><label for="${q.id}">${q.t}<output id="${q.id}-o"></output></label><input type="range" id="${q.id}" min="${q.min}" max="${q.max}" step="${q.step}" value="${q.v}">${q.h?`<div class="hint">${q.h}</div>`:''}</div>`).join('')}</div>`).join('');
+$('presets').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-p="${k}">${k}</button>`).join('');
+
+const read=()=>{const s={};for(const q of ALL){if(q.o){s[q.id]=form.querySelector(`input[name=${q.id}]:checked`).value}else s[q.id]=+$(q.id).value}return s};
+const write=s=>{for(const q of ALL){if(q.o){const e=$(q.id+'-'+s[q.id]);if(e)e.checked=true}else $(q.id).value=s[q.id]}update()};
+
+// [direct, synthèse] kWh électricité par kWh utile
+const HEAT={pac:[1/3,0],elec:[1,0],gaz:[0,2],fioul:[0,2.6],bois:[0,0]};
+const ECS={pac:[0.4,0],elec:[1,0],gaz:[0,2],fioul:[0,2.6],bois:[0,0]};
+const CAR={thermique:[0,1.44],hybride:[0,1.0],electrique:[0.18,0]};
+const ALIM={vegetal:500,flexi:800,viande:1300},CONSO={sobre:700,moyen:1400,intensif:2500};
+// besoin de chauffage relatif, clim en kWh élec/m²/an (usage intensif), eau chaude utile/pers
+const ZONE={nord:[1.15,3,800],ouest:[1,4,800],sud:[0.65,8,750],tropical:[0,35,450]};
+function calc(s){
+ const z=ZONE[s.zone],heat=s.surf/s.occ*(+s.iso)*z[0],h=HEAT[s.chauf],e=ECS[s.chauf],c=CAR[s.veh],ecs=z[2];
+ const clim=s.surf/s.occ*z[1]*[0,0.4,1][+s.clim];
+ const fh=(s.court*3+s.moyen*7+s.long*22)*600;
+ const rows=[
+  ['Chauffage',heat*h[0],heat*h[1]],
+  ['Climatisation',clim,0],
+  ['Eau chaude',ecs*e[0],ecs*e[1]],
+  ['Appareils',1100,0],
+  ['Voiture',s.km*c[0],s.km*c[1]],
+  ['Avion',0,fh],
+  ['Alimentation',ALIM[s.alim],0],
+  ['Achats',CONSO[s.conso],0]];
+ const per=rows.reduce((a,r)=>a+r[1]+r[2],0),syn=rows.reduce((a,r)=>a+r[2],0);
+ return{rows,per,syn,tot:SOCLE+per*POP,bois:s.chauf==='bois'?(heat+ecs)/0.75:0};
+}
+const f=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
+const big=n=>n>=10000?f(Math.round(n/1000))+' 000':f(Math.round(n/100)*100);
+
+const MK=[[PROD24,'Production française 2024'],[680,'RTE 2050 : sobriété'],[810,'RTE 2050 : médiane'],[920,'RTE 2050 : réindustrialisation']];
+function update(){
+ const s=read();
+ for(const q of ALL)if(!q.o)$(q.id+'-o').textContent=f(s[q.id])+q.u;
+ const r=calc(s),T=r.tot;
+ $('tot').textContent=f(Math.round(T));
+ $('verdict').textContent=T<=680?'Compatible avec la trajectoire sobriété de RTE.':T<=810?'Entre la trajectoire sobriété et la médiane de RTE : atteignable.':T<=920?'Au-dessus de la médiane RTE : il faudrait construire beaucoup, et vite.':T<=1200?'Au-delà de toutes les trajectoires RTE : très difficile à produire.':'Hors de portée : environ '+f(T/PROD24,1)+' fois la production française actuelle.';
+ $('persub').textContent='Votre part : '+f(Math.round(r.per/100)*100)+' kWh d\'électricité par an, multipliée par 68 millions, plus le socle commun de '+SOCLE+' TWh.';
+ const N=Math.max(1,Math.round(T/11.7)),P=Math.round(PROD24/11.7),M=Math.round(810/11.7),ic=c=>`<svg class="ic ${c}"><use href="#tw"/></svg>`;
+ $('cmph').innerHTML='Il faudrait l\'équivalent de <b>'+f(N)+'</b> réacteurs';
+ $('cmp').innerHTML=Array.from({length:Math.max(N,M)},(_,i)=>ic(i>=N?'e':i<P?'p':i<M?'b':'x')).join('');
+ $('cmp').setAttribute('aria-label',N+' réacteurs nécessaires, contre '+M+' pour la trajectoire médiane RTE');
+ $('lg').innerHTML=[[Math.min(N,P),'p','déjà produits aujourd\'hui'],[Math.max(0,Math.min(N,M)-P),'b','à construire, prévus par RTE d\'ici 2050'],[Math.max(0,N-M),'x','à trouver : au-delà de la trajectoire médiane RTE'],[Math.max(0,M-N),'e','marge restante sous la médiane RTE']].filter(x=>x[0]>0).map(([n,c,t])=>`<span>${ic(c)}<b>${f(n)}</b> ${t}</span>`).join('');
+ const ep=T/11.7,on=T*1000/6.57,off=T*1000/52.6,km2=T*10;
+ $('eq').innerHTML=[[f(Math.round(ep)),'réacteurs EPR2 (la France en compte 57 de tous types aujourd\'hui)'],[big(on),'éoliennes terrestres'],[big(off),'éoliennes en mer géantes'],[f(Math.round(km2/100)*100)+' km²','de panneaux solaires au sol, soit '+f(km2/105)+' fois Paris']].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('');
+ const mx=Math.max(...r.rows.map(x=>x[1]+x[2]),1);
+ $('pp').textContent=r.syn>0?'Dont '+f(Math.round(r.syn*POP))+' TWh à l\'échelle nationale uniquement pour fabriquer des carburants de synthèse, la façon la plus coûteuse en électricité de garder du thermique.':'Tout est électrifié directement : c\'est la façon la plus efficace d\'utiliser l\'électricité.';
+ $('rows').innerHTML=r.rows.map(([n,d,sy])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${d/mx*100}%"></i><i class="s" style="width:${sy/mx*100}%"></i></div><span class="v">${f(Math.round(d+sy))} kWh</span></div>`).join('');
+ $('chauf-h').textContent=s.zone==='tropical'?'Pas de chauffage en climat tropical : ce choix ne concerne que l\'eau chaude.':'';
+ const notes=[];
+ if(s.zone==='tropical')notes.push('Vous vivez hors de France : on projette votre mode de vie tel quel sur 68 millions de personnes, climatisation comprise. C\'est un exercice de pensée : en France, votre logement aurait besoin de chauffage, essayez une zone française pour comparer.');
+ if(r.bois)notes.push('Chauffage au bois : pas d\'électricité, mais environ '+f(Math.round(r.bois*POP))+' TWh de bois par an si tout le monde faisait pareil. La forêt française ne peut pas fournir ça durablement : le bois reste une solution pour une partie de la population, pas pour tous.');
+ if(s.veh==='hybride')notes.push('Une hybride non rechargeable roule toujours au carburant : en 2050, il faudrait un carburant de synthèse.');
+ $('notes').innerHTML=notes.map(n=>`<p class="note">${n}</p>`).join('');
+ const L=[
+  ['Passer à la pompe à chaleur',{chauf:'pac'},s.chauf!=='pac'&&s.chauf!=='bois'],
+  ['Rénover le logement',{iso:'70'},+s.iso>70],
+  ['Climatiser seulement les chambres',{clim:'1'},s.clim==='2'],
+  ['Passer à la voiture électrique',{veh:'electrique'},s.veh!=='electrique'],
+  ['Rouler deux fois moins',{km:Math.round(s.km/1000)*500},s.km>=2000],
+  ['Renoncer aux vols long-courrier',{long:0},s.long>0],
+  ['Diviser les autres vols par deux',{court:Math.floor(s.court/2),moyen:Math.floor(s.moyen/2)},s.court+s.moyen>1],
+  ['Manger moins de viande',{alim:'flexi'},s.alim==='viande'],
+  ['Acheter moins de neuf',{conso:'sobre'},s.conso!=='sobre']
+ ].filter(l=>l[2]).map(([t,ch])=>[t,ch,T-calc({...s,...ch}).tot]).filter(l=>l[2]>1).sort((a,b)=>b[2]-a[2]).slice(0,3);
+ $('levers').innerHTML=L.length?L.map(([t,ch,d],i)=>`<div class="lev"><span>${t} : <b>−${f(Math.round(d))} TWh</b>, soit ${f(d/11.7,1)} EPR2 en moins</span><button type="button" data-l="${i}">Appliquer</button></div>`).join(''):'<p class="sub">Votre mode de vie est déjà très sobre : le reste dépend surtout des entreprises et de l\'État.</p>';
+ $('levers').onclick=e=>{const b=e.target.closest('[data-l]');if(b)write({...s,...L[+b.dataset.l][1]})};
+}
+form.addEventListener('input',update);
+$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(b)write(PRE[b.dataset.p])};
+update();
+window.APP={read,write};
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),f=(n,d=0)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d});
+const TEMP_FR=[1.8,2,2.2,2.35,2.5,2.7],TEMP_W=[1.4,1.5,1.6,1.75,1.9,2];
+const po=(g,d,w)=>{g.pop+=d;(g._pr=g._pr||[]).push([d,w])};
+const YEARS=[2025,2030,2035,2040,2045,2050],DECL=[5,10,25,45,55],BASE_BUDGET=80,BILL0=900*0.065;
+const ACTS=[
+ ['Produire de l’électricité bas carbone',[
+  {id:'epr',t:'2 réacteurs EPR2',d:'+23 TWh par an, mais en service 10 ans plus tard',c:25,max:3},
+  {id:'prol',t:'Prolonger les réacteurs existants',d:'Travaux de sûreté pour garder les vieux réacteurs en service 5 ans de plus. Évite 70 % des fermetures prévues sur la période.',c:8,max:1},
+  {id:'eol',t:'1 000 éoliennes terrestres',d:'+6,6 TWh par an · contestées localement (popularité −2)',c:4,max:4},
+  {id:'mer',t:'Parc éolien en mer (2 GW)',d:'+7,5 TWh par an',c:7,max:3},
+  {id:'sol',t:'10 GW de panneaux solaires',d:'+12 TWh par an · environ 150 km² de panneaux',c:7,max:5},
+  {id:'flex',t:'Stockage et flexibilité',d:'Batteries, stations de pompage, pilotage de la recharge des voitures et des chauffe-eau. Chaque niveau permet 10 points d’éolien et de solaire en plus sans coupure.',c:6,max:2}]],
+ ['Consommer autrement',[
+  {id:'reno',t:'Rénovation et pompes à chaleur',d:'Environ 2,3 millions de logements par niveau. −40 TWh de gaz et fioul, +14 TWh d’électricité · popularité +1',c:9,max:3},
+  {id:'ve',t:'Voitures électriques et bornes',d:'Environ 9 millions de voitures par niveau. −60 TWh de carburant, +21 TWh d’électricité',c:6,max:3},
+  {id:'indus',t:'Électrifier l’industrie',d:'Fours et chaudières électriques (acier, ciment, chimie). −40 TWh de gaz, +29 TWh d’électricité',c:6,max:3},
+  {id:'tc',t:'Trains, transports en commun, vélo',d:'+6 points de trajets hors voiture par niveau. −30 TWh de carburant, +4 TWh d’électricité · popularité +1',c:8,max:2},
+  {id:'circ',t:'Économie circulaire : réparer, réemployer, recycler',d:'Bonus réparation, garanties plus longues, consigne, recyclage. −15 TWh de gaz dans l’industrie, −4 TWh d’électricité, −20 Mt d’émissions importées dans nos achats · emplois de réparation (popularité +1)',c:3,max:2},
+  {id:'sob',t:'Sobriété',d:'Chaque niveau ajoute une nouvelle mesure, environ 3 % de l’énergie de 2025. −45 TWh de pétrole et gaz, −6 TWh d’électricité · très impopulaire (−7)',c:1,max:2}]]
+];
+const A=Object.fromEntries(ACTS.flatMap(g=>g[1]).map(a=>[a.id,a]));
+const fresh=()=>({t:0,started:false,over:false,budget:BASE_BUDGET,tr:430,bat:260,ind:210,elecAdd:0,nuc:360,hydro:75,eol:42,mer:5,sol:23,flex:1,epr:[],pop:50,_pr:[],hist:[],shock:0,veDone:0,tcDone:0,sobDone:0,fossElec:0,waste:0,exp:0,orders:{},items:[],log:[],used:{},prev:null,eventLog:[]});
+let G=fresh();
+function initItems(){G.items=[];for(let i=0;i<18;i++)G.items.push({k:'nuc',old:1});for(let i=0;i<7;i++)G.items.push({k:'eol',old:1});for(let i=0;i<2;i++)G.items.push({k:'sol',old:1});G.items.push({k:'flex',old:1});G.items.push({k:'mer',old:1});}
+initItems();
+
+function stats(g){
+ const epr=g.epr.filter(d=>d<=g.t).length*23,supply=g.nuc+g.hydro+g.eol+g.mer+g.sol+epr,demand=Math.max(300,450+g.elecAdd);
+ const fossil=g.tr+g.bat+g.ind+g.fossElec,final=fossil+demand+150;
+ const prec=11.5*(0.35+0.45*g.bat/260+0.2*g.tr/430)+(g.shock||0)+(g.fossElec>15?0.5:0),health=8000*(1-g.tr/430)+1500*(1-g.bat/260);
+ return{epr,supply,demand,fossil,indep:1-fossil/final,co2:fossil*0.26,bill:fossil*0.065,var:(g.eol+g.mer+g.sol)/supply,allowed:0.25+0.1*g.flex,prec,health};
+}
+const SH={
+ reno:g=>['Logements chauffés sans gaz ni fioul',0.5+0.5*(1-g.bat/260)],
+ ve:g=>['Voitures électriques dans le parc',0.04+0.96*Math.min(1,(g.veDone||0)/250)],
+ indus:g=>['Industrie sans gaz ni pétrole',0.4+0.55*(210-g.ind)/180],
+ tc:g=>['Trajets en train, transports en commun ou vélo',0.17+0.30*Math.min(1,(g.tcDone||0)/150)],
+ circ:g=>['Émissions importées évitées (284 Mt en 2024)',(g.circ||0)*20/284,0.3],
+ sob:g=>['Énergie économisée par la sobriété',(g.sobDone||0)/1500,0.2]
+};
+const proj=o=>{const c=JSON.parse(JSON.stringify(G));apply(c,o,G.t);return c};
+const projNext=o=>{const c=proj(o);c.nuc=Math.max(0,c.nuc-DECL[G.t]*(o.prol?0.3:1));c.t=G.t+1;return c};
+const SOB=['110 km/h sur autoroute et chauffage à 19 °C dans les bureaux et bâtiments publics','Fin des vols intérieurs quand le train met moins de 4 h, covoiturage encouragé','Taxe sur les vols fréquents et malus renforcé sur les voitures lourdes','Extinction nocturne des enseignes, télétravail 2 jours par semaine quand c’est possible','Quotas de vols par personne et logements partagés encouragés'];
+function extra(a,n){
+ const Y=YEARS[G.t+1];
+ if(a.id==='prol'){const dec=DECL[G.t],keep=dec*0.7;return`<div class="xinfo"><div>Nucléaire existant aujourd’hui : <b>${f(G.nuc)} TWh</b></div><div>Fermetures prévues d’ici ${Y} : <b>−${f(dec)} TWh</b> sans prolongation, <b>−${f(dec*0.3,1)} TWh</b> avec.</div><div>Gain : <b>+${f(keep,1)} TWh</b> pour 8 Md€${keep>=5?` (un EPR2 neuf : 11,5 TWh pour 12,5 Md€, mais 10 ans plus tard)`:''}.</div>${dec<20?`<div class="small">Peu de fermetures avant 2040 : la prolongation devient décisive ensuite.</div>`:''}</div>`}
+ if(a.id==='flex'){const c=stats(projNext(G.orders)),need=Math.max(0,Math.ceil((c.var-c.allowed)/0.1-1e-9)),v=Math.min(100,c.var*100),al=Math.min(100,c.allowed*100);
+  return`<div class="xinfo"><div>Éolien et solaire en ${Y} : <b>${f(v)} %</b> de la production · votre stockage en supporte <b>${f(al)} %</b></div><div class="fb"><i style="width:${v}%"></i><span style="left:${al}%"></span></div><div>${need?`<b class="w">Risque de coupures : il faut ${need} niveau${need>1?'x':''} de stockage de plus (${need*6} Md€).</b>`:'Pas de risque de coupure avec vos choix actuels.'} Un niveau permet environ ${f(c.supply*0.1)} TWh d’éolien ou de solaire en plus.</div></div>`}
+ if(a.id==='sob'){const done=G.used.sob||0,nx=SOB.slice(done,done+Math.max(1,n));return`<div class="xinfo">${done?`<div>Déjà en place : ${SOB.slice(0,done).join(' ; ')}.</div>`:''}${done+n>=SOB.length&&n===0?'<div>Toutes les mesures sont en place.</div>':`<div>${n?'Mesure'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' ce tour':'Prochaine mesure'} : <b>${nx.join(' ; ')}</b>.</div>`}</div>`}
+ return'';
+}
+const cost=()=>Object.entries(G.orders).reduce((a,[k,n])=>a+A[k].c*n,0);
+
+function resolve(){
+ const g=G,o=g.orders,t=g.t,before=stats(g),msgs=[];
+ g.prev={pop:g.pop,budget:g.budget,indep:before.indep,co2:before.co2,bill:before.bill,prec:before.prec};g._pr=[];g.hist=g.hist||[];
+ g.budget-=cost();
+ apply(g,o,t);
+ const dec=DECL[t]*(o.prol?0.3:1);g.nuc=Math.max(0,g.nuc-dec);
+ g.t++;
+ REST(g,o,t,before,msgs,dec);
+}
+function apply(g,o,t){
+ for(const[k,n]of Object.entries(o)){if(!n)continue;g.used[k]=(g.used[k]||0)+n;
+  for(let i=0;i<n;i++){
+   if(k==='epr'){g.epr.push(t+2);g.items.push({k:'nuc',epr:t+2})}
+   if(['eol','sol','mer','flex'].includes(k))g.items.push({k})}
+  if(k==='eol'){g.eol+=6.6*n;po(g,-2*n,'éoliennes contestées')}
+  if(k==='mer')g.mer+=7.5*n;
+  if(k==='sol')g.sol+=12*n;
+  if(k==='flex')g.flex+=n;
+  if(k==='reno'){const x=Math.min(40*n,g.bat);g.bat-=x;g.elecAdd+=x*14/40;po(g,n,'aides à la rénovation')}
+  if(k==='ve'){const x=Math.min(60*n,250-(g.veDone||0),Math.max(0,g.tr-60));g.tr-=x;g.veDone=(g.veDone||0)+x;g.elecAdd+=x*21/60}
+  if(k==='indus'){const x=Math.min(40*n,Math.max(0,g.ind-30));g.ind-=x;g.elecAdd+=x*29/40}
+  if(k==='tc'){const x=Math.min(30*n,150-(g.tcDone||0),Math.max(0,g.tr-60));g.tr-=x;g.tcDone=(g.tcDone||0)+x;g.elecAdd+=x*0.13;po(g,n,'nouveaux transports')}
+  if(k==='circ'){const x=Math.min(15*n,Math.max(0,g.ind-30)),m=Math.min(n,4-(g.circ||0));g.ind-=x;g.elecAdd-=4*m;g.circ=(g.circ||0)+m;po(g,m,'emplois de réparation')}
+  if(k==='sob'){const a=Math.min(25*n,Math.max(0,g.tr-60)),b=Math.min(20*n,g.bat);g.tr-=a;g.bat-=b;g.elecAdd-=6*n;g.sobDone=(g.sobDone||0)+a+b+6*n;po(g,-7*n,'mesures de sobriété')}
+ }
+}
+function REST(g,o,t,before,msgs,dec){
+ const C=(c,m)=>msgs.push([c,m]);
+ // événement
+ let tmpNuc=0;g.shock=0;const s0=stats(g);
+ const EV=[
+  ['gaz',2,()=>{const dep=(g.bat+g.ind)/470,p=Math.round(12*dep),c=Math.round(15*dep);po(g,-p,'crise du gaz');g.budget-=c;g.shock=2.5*g.bat/260;return`<b>Crise du gaz en Europe.</b> Les prix flambent. `+(dep>0.5?`La France dépend encore beaucoup du gaz : les factures de chauffage explosent et l’État dépense ${c} Md€ pour aider les ménages.`:`Votre faible dépendance au gaz vous protège : impact limité.`)}],
+  ['petrole',2,()=>{const dep=g.tr/430,p=Math.round(10*dep);po(g,-p,'choc pétrolier');g.shock=1.5*dep;return`<b>Choc pétrolier : le prix du baril double.</b> `+(dep>0.5?`Le plein devient un luxe pour les ménages qui dépendent de leur voiture.`:`Grâce aux voitures électriques et aux transports en commun, la France tient le choc.`)}],
+  ['canicule',1.5,()=>{tmpNuc=15;return`<b>Canicule.</b> Les rivières sont trop chaudes pour refroidir plusieurs réacteurs : −15 TWh de nucléaire cette année. Un rappel que le réchauffement touche aussi la production d’énergie.`}],
+  ['vent',1.5,()=>s0.var>s0.allowed-0.05?(po(g,-6,'délestages en hiver'),`<b>Hiver froid et sans vent.</b> Sans assez de stockage, il faut organiser des délestages.`):`<b>Hiver froid et sans vent.</b> Votre parc pilotable et votre stockage tiennent le coup.`],
+  ['chantier',g.epr.some(d=>d>g.t)?1.5:0,()=>{const i=g.epr.findIndex(d=>d>g.t);g.epr[i]++;const it=g.items.find(x=>x.epr===g.epr[i]-1);if(it)it.epr++;return`<b>Pénurie de soudeurs qualifiés.</b> Un chantier de réacteur prend 5 ans de retard.`}],
+  ['batt',1,()=>{g.flex++;g.items.push({k:'flex'});return`<b>Bonne nouvelle : le prix des batteries s’effondre.</b> +1 stockage gratuit.`}],
+  ['calme',1.5,()=>`<b>Cinq années sans crise majeure.</b>`]
+ ].filter(e=>e[1]>0);
+ let r=Math.random()*EV.reduce((a,e)=>a+e[1],0),ev=EV[EV.length-1];for(const e of EV){if((r-=e[1])<0){ev=e;break}}
+ C('ev',ev[2]());
+ // bilan électrique
+ const s=stats(g),V=g.eol+g.mer+g.sol,supply=s.supply-tmpNuc,excess=Math.max(0,V-s.allowed*supply);
+ g.waste=excess;if(excess>1){po(g,-6,'coupures');C('en',`Trop d’éolien et de solaire pour le stockage disponible : ${f(excess)} TWh perdus et des coupures ponctuelles.`)}
+ const usable=supply-excess,def=Math.max(0,s.demand-usable);g.fossElec=def;g.exp=Math.max(0,usable-s.demand);
+ if(def>15){po(g,-5,'centrales à gaz rallumées');C('en',`Il manque ${f(def)} TWh d’électricité : on rallume des centrales à gaz et on importe.`)}
+ else if(g.exp>20)C('en',`La France exporte ${f(g.exp)} TWh d’électricité à ses voisins.`);
+ else C('en',`Production et besoins d’électricité sont à peu près équilibrés.`);
+ if(dec>3)C('en',`Fermeture de vieux réacteurs : −${f(dec)} TWh de nucléaire.`);
+ const eprNew=g.epr.filter(d=>d===g.t).length;if(eprNew)C('en',`Mise en service de ${eprNew*2} réacteurs EPR2 : +${eprNew*23} TWh.`);
+ const s2=stats(g);
+ // argent
+ const save=Math.max(0,BILL0-s2.bill)*5*0.3,expRev=g.exp*0.05*5*0.3;
+ g.budget+=BASE_BUDGET+save+expRev;
+ C('eu',`Facture de pétrole et de gaz importés : ${f(s2.bill)} Md€ par an (${f(BILL0)} en 2025).`+(save>1?` Les économies rapportent ${f(save)} Md€ au budget.`:'')+(expRev>1?` Les exportations d’électricité rapportent ${f(expRev)} Md€.`:''));
+ // CO2
+ C('co',`CO₂ de l’énergie : ${f(s2.co2)} Mt par an, soit ${s2.co2<234?'−':'+'}${f(Math.abs(1-s2.co2/234)*100)} % depuis 2025.`);
+ if(o.circ)C('co',`Économie circulaire : les émissions importées dans nos achats tombent à ${f(284-20*(g.circ||0))} Mt par an.`);
+ // social
+ const pr=s2.prec,pp=g.prev.prec;
+ C('so',`Précarité énergétique : ${f(pr,1)} % des ménages ont du mal à payer leur énergie`+(pr>pp+0.3?`, en hausse.`:pr<pp-0.3?`, en baisse grâce à la sortie du gaz, du fioul et du pétrole.`:`, stable.`)+(g.shock>0.5?` La crise frappe d’abord les ménages modestes chauffés au gaz ou très dépendants de leur voiture.`:''));
+ po(g,Math.max(-3,Math.min(3,(pp-pr)*1.2)),pr<pp?'factures en baisse':'factures en hausse');
+ // santé
+ const hz=s2.health;if(hz>200)C('sa',`Air plus propre : environ ${f(Math.round(hz/100)*100)} décès prématurés évités par an grâce au recul des moteurs thermiques et du fioul (estimation, sur environ 40 000 décès liés aux particules fines).`);
+ // climat
+ C('cl',`Réchauffement en France : +${f(TEMP_FR[g.t],1)} °C (monde : +${f(TEMP_W[g.t],1)} °C) par rapport à l’ère préindustrielle.`+(g.t===1?` C’est la trajectoire de référence de l’État (TRACC). La France émet environ 1 % du CO₂ mondial : le climat dépend de tous les pays. Votre rôle : montrer l’exemple et rendre la France indépendante.`:g.t>=3?` Plus de canicules et de sécheresses, quoi que fasse la France seule.`:''));
+ // opinion
+ po(g,(50-g.pop)*0.1,g.pop<50?'l’opinion se calme':'l’effet d’usure');
+ const agg={};for(const[d,w]of g._pr||[])agg[w]=(agg[w]||0)+d;
+ const parts=Object.entries(agg).filter(([,d])=>Math.abs(d)>=0.5).sort((a,b)=>a[1]-b[1]).map(([w,d])=>`${w} ${d>0?'+':'−'}${f(Math.abs(d))}`);
+ g.pop=Math.max(0,Math.min(100,g.pop));
+ C('op',`Popularité : ${f(g.prev.pop)} → ${f(g.pop)} %`+(parts.length?` (${parts.join(', ')}).`:'.'));
+ g.hist.push({y0:YEARS[t],y1:YEARS[g.t],o:{...o},spent:g.prev.budget-g.budget+BASE_BUDGET+save+expRev,left:g.prev.budget-(g.prev.budget-g.budget+BASE_BUDGET+save+expRev),indep:s2.indep,pop:g.pop,def,waste:excess,ev:ev[0]});
+ g.log.unshift({y:YEARS[g.t],m:msgs});g.orders={};g._pr=[];
+ if(g.pop<15)g.over='renverse';else if(g.t>=5)g.over='fin';
+ render();snap();
+}
+
+/* ----- carte ----- */
+const HEX=[[205,22],[352,98],[338,272],[214,360],[62,300],[28,124]];
+function inside(x,y){let c=false;for(let i=0,j=5;i<6;j=i++){const[xi,yi]=HEX[i],[xj,yj]=HEX[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const CELLS=[];for(let y=36;y<350;y+=23)for(let x=40;x<350;x+=21){const jx=x+((y/23|0)%2)*10;if([[0,0],[-9,-10],[9,-10],[-9,10],[9,10]].every(([a,b])=>inside(jx+a,y+b)))CELLS.push([jx,y])}
+for(let i=CELLS.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[CELLS[i],CELLS[j]]=[CELLS[j],CELLS[i]]}
+const SEA=[];[[HEX[5],HEX[0],-1],[HEX[4],HEX[5],-1],[HEX[2],HEX[3],1]].forEach(([a,b])=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L;for(let k=0.15;k<0.9;k+=0.12)SEA.push([a[0]+dx*k+nx*24,a[1]+dy*k+ny*24])});
+const SYM={nuc:'tw',eol:'wd',mer:'wd',sol:'sl',flex:'bt'};
+function drawMap(){
+ const s=stats(G),closed=18-Math.round(18*Math.min(360,G.nuc)/360);let li=0,si=0,oldNuc=0;
+ const icons=G.items.map(it=>{let p;if(it.k==='mer')p=SEA[si++%SEA.length];else p=CELLS[li++%CELLS.length];
+  let c='m';if(!it.old)c+=' n';if(it.epr!==undefined&&it.epr>G.t)c='m c';if(it.k==='nuc'&&it.old&&++oldNuc>18-closed)c='m off';
+  return`<use href="#${SYM[it.k]}" x="${p[0]-8}" y="${p[1]-10}" width="16" height="19" class="${c}"/>`}).join('');
+ $('map').innerHTML=`<rect class="sea" width="400" height="380" rx="8"/><polygon class="land" points="${HEX.map(p=>p.join(',')).join(' ')}"/>${icons}<text class="yr" x="384" y="368" text-anchor="end">${YEARS[G.t]}</text>`;
+ const k=c=>`<svg viewBox="0 0 20 24" class="m ${c.split(' ')[1]||''}"><use href="#${c.split(' ')[0]}"/></svg>`;
+ $('ml').innerHTML=[['tw','Centrale nucléaire'],['wd','1 000 éoliennes ou parc en mer'],['sl','10 GW de solaire'],['bt','Stockage'],['tw n','Construit par vous'],['tw c','En construction'],['tw off','Réacteur fermé']].map(([c,t])=>`<span>${k(c)}${t}</span>`).join('');
+}
+function drawBal(){
+ const s=stats(G),V=G.eol+G.mer+G.sol,P=G.nuc+s.epr+G.hydro,mx=Math.max(s.supply,s.demand,G.tr+G.bat+G.ind+G.fossElec)*1.02;
+ $('balh').textContent='Énergie en '+YEARS[G.t];
+ $('bal').innerHTML=`<div class="brow"><span>Production d’électricité</span><div class="bar"><i style="width:${P/mx*100}%"></i><i class="v" style="width:${V/mx*100}%"></i></div><span class="v">${f(s.supply)} TWh</span></div>
+ <div class="brow"><span>Besoin d’électricité</span><div class="bar"><i class="f" style="width:${s.demand/mx*100}%"></i></div><span class="v">${f(s.demand)} TWh</span></div>
+ <div class="brow"><span>Pétrole et gaz encore utilisés</span><div class="bar"><i class="v" style="width:${s.fossil/mx*100}%;opacity:.45"></i></div><span class="v">${f(s.fossil)} TWh</span></div>
+ <p class="bnote small">Production : en noir le pilotable (nucléaire, barrages), en vermillon l’éolien et le solaire (${f(s.var*100)} % ; votre stockage en supporte ${f(Math.min(100,s.allowed*100))} %).</p>`;
+}
+function drawDash(){
+ const s=stats(G),p=G.prev,d=(v,pv,good,fmt)=>pv==null?'':`<i class="${(v-pv)*good<0?'bad':''}">${v-pv>=0?'+':'−'}${fmt(Math.abs(v-pv))} depuis ${YEARS[G.t-1]}</i>`;
+ const popW=G.pop>=60?'Soutenu':G.pop>=40?'Toléré':G.pop>=25?'Contesté':'En danger';
+ $('dash').innerHTML=[
+  ['Année',YEARS[G.t],''],
+  ['Budget disponible',f(G.budget-cost())+' Md€',G.started&&!G.over?`<i>${f(cost())} Md€ engagés ce tour</i>`:''],
+  ['Indépendance énergétique',f(s.indep*100)+' %',d(s.indep*100,p&&p.indep*100,1,x=>f(x)+' pts')],
+  ['CO₂ de l’énergie',f(s.co2)+' Mt',d(s.co2,p&&p.co2,-1,x=>f(x)+' Mt')],
+  ['Pétrole et gaz importés',f(s.bill)+' Md€/an',d(s.bill,p&&p.bill,-1,x=>f(x)+' Md€')],
+  ['Popularité',f(G.pop)+' %',`<i class="${G.pop<30?'bad':''}">${popW}</i>`],
+  ['Précarité énergétique',f(s.prec,1)+' %',`<i>${p&&p.prec!=null?d(s.prec,p.prec,-1,x=>f(x,1)+' pt').replace(/<\/?i[^>]*>/g,''):'des ménages'}</i>`],
+  ['Réchauffement en France','+'+f(TEMP_FR[G.t],1)+' °C','<i>trajectoire officielle, quoi que vous fassiez</i>']
+ ].map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b>${c}</div>`).join('');
+}
+const CATS={ev:'Événement',en:'Électricité',eu:'Argent',co:'CO₂',so:'Social',sa:'Santé',cl:'Climat',op:'Opinion'};
+function drawLog(){
+ $('log').innerHTML=G.log.length?G.log.map(e=>`<h4>${e.y}</h4>`+e.m.map(([c,m])=>`<p class="${c}"><svg class="li" viewBox="0 0 24 24" role="img" aria-label="${CATS[c]||''}"><use href="#i-${c}"/></svg><span>${m}</span></p>`).join('')).join(''):'<p class="en"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-en"/></svg><span>2025 : environ 60 % de l’énergie consommée en France vient du pétrole et du gaz, presque entièrement importés. 11,5 % des ménages sont en précarité énergétique. La France s’est déjà réchauffée d’environ +1,7 °C.</span></p>';
+}
+function drawSide(){
+ const side=$('side');
+ if(!G.started){side.innerHTML=`<div class="intro"><h2 class="verd ok">2025. Vous dirigez la France.</h2>
+ <p>Aujourd’hui, environ <b>60 % de l’énergie</b> que consomment les Français vient du pétrole et du gaz, presque entièrement achetés à l’étranger. Chaque année, des dizaines de milliards d’euros quittent le pays, et chaque crise mondiale nous frappe de plein fouet.</p>
+ <p><b>Votre mission :</b> rendre la France indépendante du pétrole et du gaz d’ici 2050.</p>
+ <ul><li>5 tours de 5 ans, avec un budget de ${BASE_BUDGET} Md€ par tour, plus les économies que vous réalisez.</li>
+ <li>Deux leviers : <b>produire</b> de l’électricité bas carbone et <b>consommer autrement</b>.</li>
+ <li>Les vieux réacteurs ferment peu à peu. Les nouveaux mettent 10 ans à arriver.</li>
+ <li>Trop d’éolien et de solaire sans stockage provoque des coupures.</li>
+ <li>Si votre popularité passe sous 15 %, le gouvernement tombe.</li></ul>
+ <button class="cta" id="start" type="button">Commencer</button></div>`;return}
+ if(G.over){side.innerHTML=endHTML();return}
+ const b=G.budget-cost();
+ const P=proj(G.orders);
+ side.innerHTML=`<h2 class="gh" style="font-size:30px">Vos décisions pour ${YEARS[G.t]}–${YEARS[G.t+1]}</h2>`+ACTS.map(([gt,as])=>`<h3 class="gh" style="font-size:20px;margin-top:14px">${gt}</h3>`+as.map(a=>{const n=G.orders[a.id]||0;let pr='',full=false;
+  if(SH[a.id]){const[l,cur,sc=1]=SH[a.id](G),nx=SH[a.id](P)[1],nx1=SH[a.id](proj({...G.orders,[a.id]:n+1}))[1];full=nx1-nx<0.001;
+   pr=`<div class="prog"><span>${l}</span><div class="pb"><i style="width:${Math.min(100,cur/sc*100)}%"></i><i class="add" style="width:${Math.max(0,Math.min(100,nx/sc*100)-cur/sc*100)}%"></i></div><b>${f(cur*100)} %${nx-cur>0.001?` → ${f(nx*100)} %`:''}</b>${full?'<em>Maximum atteint</em>':''}</div>`}
+  if(a.id==='sob'&&(G.used.sob||0)+n>=SOB.length)full=true;
+  pr=extra(a,n)+pr;
+  return`<div class="card${n?' on':''}"><h4>${a.t}</h4><p>${a.d}</p><span class="cst">${a.c} Md€</span><div class="stp"><button type="button" data-a="${a.id}" data-d="-1" aria-label="Retirer : ${a.t}"${n?'':' disabled'}>−</button><output>${n}</output><button type="button" data-a="${a.id}" data-d="1" aria-label="Ajouter : ${a.t}"${n<a.max&&b>=a.c&&!full?'':' disabled'}>+</button></div>${pr}</div>`}).join('')).join('')+
+ `<div class="go"><span>${f(cost())} Md€ engagés · reste ${f(b)} Md€</span><button class="cta" id="next" type="button">Passer à ${YEARS[G.t+1]} ›</button></div>`;
+}
+const QS=['Comment comptez-vous réduire notre dépendance au pétrole et au gaz importés, et à quel rythme ?','Quelle électricité produirons-nous en 2035 et en 2050, et qui la construit, avec quel calendrier ?','Comment financez-vous la rénovation des logements, en particulier ceux des ménages modestes ?','Que proposez-vous aux personnes qui dépendent de leur voiture pour travailler ?','Comment protégez-vous les ménages lors de la prochaine crise du prix de l’énergie ?','Vos chiffres tiennent-ils face aux ordres de grandeur publiés par RTE et l’ADEME ?'];
+const SHORT={circ:'économie circulaire',epr:'EPR2',prol:'prolongation',eol:'éolien terrestre',mer:'éolien en mer',sol:'solaire',flex:'stockage',reno:'rénovation',ve:'voitures électriques',indus:'industrie',tc:'transports en commun',sob:'sobriété'};
+function endHTML(){
+ const s=stats(G),fs=1-s.indep,co=1-s.co2/234,H=G.hist||[];
+ let v,c='ko';
+ if(G.over==='renverse')v=`${YEARS[G.t]} : votre gouvernement est renversé.`;
+ else if(fs<=0.15){v='2050 : la France est indépendante du pétrole et du gaz.';c='ok'}
+ else if(fs<=0.3)v='2050 : presque. L’essentiel du chemin est fait.';
+ else v='2050 : objectif manqué.';
+ const sh=k=>SH[k](G)[1],firstEpr=H.findIndex(h=>h.o.epr>0),defY=H.filter(h=>h.def>15).map(h=>h.y1),wasteY=H.filter(h=>h.waste>1).map(h=>h.y1),maxLeft=Math.max(0,...H.slice(0,-1).map(h=>h.left||0));
+ const good=[],bad=[];
+ if(firstEpr>=0&&firstEpr<=1)good.push(`Vous avez lancé des réacteurs dès ${H[firstEpr].y0} : ils sont arrivés à temps.`);
+ if(G.used.prol>=3)good.push('Prolonger les réacteurs existants vous a évité un trou de production à moindre coût.');
+ if(sh('reno')>=0.9)good.push(`Logements : ${f(sh('reno')*100)} % chauffés sans gaz ni fioul.`);
+ if(sh('ve')>=0.7)good.push(`Voitures : ${f(sh('ve')*100)} % électriques.`);
+ if(sh('indus')>=0.85)good.push(`Industrie : ${f(sh('indus')*100)} % sans gaz ni pétrole.`);
+ if(!defY.length&&H.length>=3)good.push('Jamais de pénurie d’électricité : la production a suivi l’électrification.');
+ if(G.pop>=45)good.push('Vous avez gardé l’opinion avec vous.');
+ if(s.prec<9)good.push(`La précarité énergétique est tombée à ${f(s.prec,1)} % des ménages.`);
+ if(firstEpr<0||firstEpr>=2)bad.push(firstEpr<0?'Aucun nouveau réacteur : dès que l’électrification s’accélère, il manque une production pilotable. Lancez-en dès 2025–2030.':`Vos premiers réacteurs ont été lancés en ${H[firstEpr].y0} : trop tard pour peser avant 2050. Un réacteur se décide 10 à 15 ans à l’avance.`);
+ if(defY.length)bad.push(`Vous avez manqué d’électricité en ${defY.join(', ')}. Construisez la production (solaire et éolien sont les plus rapides) avant ou en même temps que vous électrifiez.`);
+ if(wasteY.length)bad.push(`Éolien et solaire ont été gaspillés en ${wasteY.join(', ')} faute de stockage. Ajoutez du stockage quand leur part dépasse 35 %.`);
+ if(maxLeft>40)bad.push(`Vous avez laissé jusqu’à ${f(maxLeft)} Md€ inutilisés. Investir tôt rapporte : chaque TWh de pétrole évité réduit la facture d’importation les années suivantes.`);
+ if(sh('reno')<0.8)bad.push(`Logements : seulement ${f(sh('reno')*100)} % chauffés sans gaz ni fioul. La rénovation est lente, il faut la commencer tôt.`);
+ if(sh('ve')<0.6)bad.push(`Voitures électriques : ${f(sh('ve')*100)} % du parc. Les transports sont le premier consommateur de pétrole.`);
+ if(sh('indus')<0.7)bad.push(`Industrie : ${f(sh('indus')*100)} % décarbonée. Un levier souvent oublié, peu cher dans ce jeu.`);
+ if(!G.used.circ)bad.push('Pas d’économie circulaire : la moitié de l’empreinte carbone des Français vient des produits importés. Réparer et réemployer coûte peu et crée des emplois.');
+ if(!G.used.sob&&c!=='ok')bad.push('Pas de sobriété du tout : un seul niveau réduit vite la consommation pour presque rien. Accompagnée de transports en commun et de rénovation, elle passe mieux.');
+ if((G.used.sob||0)>=3&&G.pop<35)bad.push('Beaucoup de sobriété en peu de temps : étalez-la et accompagnez-la pour garder l’opinion.');
+ if(!G.used.prol&&G.nuc<250)bad.push('Vous n’avez pas prolongé les vieux réacteurs : c’est le moyen le moins cher de garder de l’électricité bas carbone pendant qu’on construit le reste.');
+ if(s.prec>12)bad.push(`La précarité énergétique reste à ${f(s.prec,1)} %. La rénovation des logements et la sortie du gaz sont les meilleurs remparts.`);
+ const d=s.demand,rte=d<=680?'proche de la trajectoire sobriété de RTE (680 TWh)':d<=850?'proche de la trajectoire médiane de RTE (810 TWh)':'au niveau de la trajectoire réindustrialisation de RTE (920 TWh) ou au-delà';
+ const ord=o=>Object.entries(o).filter(([,n])=>n).map(([k,n])=>`${n} ${SHORT[k]}`).join(', ')||'aucune décision';
+ const ren=G.over==='renverse',st=[['Indépendance',fs<=0.15,'pétrole et gaz sous 15 %'],['Climat',co>=0.8,'CO₂ divisé par 5'],['Société',G.pop>=35&&s.prec<=8,'popularité ≥ 35 % et précarité ≤ 8 %']],nst=ren?0:st.filter(x=>x[1]).length;
+ const grade=ren?['bad','Gouvernement renversé','La transition s’arrête en '+YEARS[G.t]+'.']:nst===3?['good','Excellente gestion','Bien joué ! Vous avez réussi sur tous les plans.']:nst===2?['good','Bonne gestion','Bien joué, il manque peu de chose.']:nst===1?['mid','Gestion fragile','Un pas dans la bonne direction, mais le compte n’y est pas.']:['bad','Objectif manqué','La France reste dépendante du pétrole et du gaz.'];
+ const lv=(x,g,m)=>x<=g?'good':x<=m?'mid':'bad',IC={good:'✓',mid:'!',bad:'✕'};
+ const R=[[lv(fs,0.15,0.3),'Pétrole et gaz',`<b>${f(fs*100)} %</b> de l’énergie consommée (60 % au départ)`],
+  [lv(-co,-0.8,-0.5),'CO₂ de l’énergie',`<b>${co>=0?'−':'+'}${f(Math.abs(co)*100)} %</b> par rapport à 2025`],
+  [lv(284-20*(G.circ||0),220,264),'Émissions importées dans nos achats',`<b>${f(284-20*(G.circ||0))} Mt par an</b>${G.circ?`, −${f(20*G.circ/284*100)} % depuis 2024`:', inchangé depuis 2024'}. Nos achats fabriqués à l’étranger : hors du CO₂ français, mais la moitié de notre empreinte carbone`],
+  [lv(s.bill,15,35),'Facture importée',`<b>${f(s.bill)} Md€ par an</b> (${f(BILL0)} en 2025)`],
+  [lv(s.prec,8,11.5),'Précarité énergétique',`<b>${f(s.prec,1)} %</b> des ménages (11,5 % en 2024)`],
+  [lv(d,850,920),'Besoin d’électricité',`<b>${f(d)} TWh</b>, ${rte}`],
+  [lv(-G.pop,-40,-25),'Popularité',`<b>${f(G.pop)} %</b>`]];
+ return`<div class="res-b ${grade[0]}"><svg class="tro" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${grade[0]==='good'?'tro':grade[0]==='mid'?'flag':'x'}"/></svg><div><p class="gr">${grade[1]}</p><h2 class="verd">${v}</h2><p class="gs">${grade[2]}</p>
+ <div class="stars">${st.map(([n,ok,t])=>`<span class="${ok&&!ren?'on':''}" title="${t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>${n}</span>`).join('')}</div>${ren?'':`<p class="small" style="margin:8px 0 0">${st.map(([n,ok,t])=>`${n} : ${t}`).join(' · ')}</p>`}</div></div>
+ <ul class="rlist">${R.map(([l,n,t])=>`<li class="${l}"><span class="ri" aria-label="${l==='good'?'Bon':l==='mid'?'Moyen':'Insuffisant'}">${IC[l]}</span><span><b class="rn">${n}</b> ${t}</span></li>`).join('')}</ul>
+ <h3 class="gh" style="font-size:24px;margin-top:20px">Bilan de vos décisions</h3>
+ <table class="stack hist"><thead><tr><th>Période</th><th>Vos décisions</th><th>Indépendance</th><th>Popularité</th></tr></thead><tbody>${H.map(h=>`<tr><td>${h.y0}–${h.y1}</td><td>${ord(h.o)}</td><td>${f(h.indep*100)} %</td><td>${f(h.pop)} %</td></tr>`).join('')}</tbody></table>
+ ${good.length?`<h3 class="gh" style="font-size:22px;margin-top:18px">Vos points forts</h3><ul class="lessons">${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ ${bad.length?`<h3 class="gh" style="font-size:22px;margin-top:18px">Ce que vous auriez pu mieux faire</h3><ul class="lessons">${bad.slice(0,5).map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ <p class="note">Ce qui marche le mieux dans ce jeu, comme dans les scénarios de RTE : lancer tôt ce qui est long (réacteurs, rénovation), électrifier les transports, le chauffage et l’industrie au rythme où la production suit, ajouter du stockage avec l’éolien et le solaire, et une dose de sobriété bien accompagnée.</p>
+ <div class="civ"><h3 class="gh" style="font-size:24px">Et maintenant ?</h3>
+ <p>Ces choix ne se feront pas dans un jeu : ils se décident à chaque élection, municipale comme présidentielle. Ce jeu ne dit pas pour qui voter. Nucléaire, renouvelables, technologie, sobriété : chaque option a des défenseurs dans des partis différents. La vraie question est ailleurs : <b>un programme est-il réaliste, chiffré et tenable dans le temps ?</b></p>
+ <p>Quel que soit votre bord, quelques questions à poser à tout candidat :</p>
+ <ol class="qs">${QS.map(q=>`<li>${q}</li>`).join('')}</ol>
+ <p>Et pourquoi ne pas proposer à vos élus de jouer une partie ? Leur score en dira long sur leur connaissance du sujet.</p>
+ <div class="btns" style="margin-top:8px"><button class="ghost" id="copyq" type="button">Copier les questions</button><button class="ghost" id="copye" type="button">Copier un message pour un élu</button></div><p class="small" id="copied"></p></div>
+ <div class="btns"><button class="cta" id="again" type="button">Rejouer</button><a class="ghost" href="#mon-mode-de-vie">Et vous, comment vivez-vous ? ›</a><button class="ghost" id="share" type="button">Copier mon résultat</button></div><p class="small" id="shared"></p>`;
+}
+function render(){drawDash();drawMap();drawBal();drawLog();drawSide()}
+$('side').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='start'){G.started=true}
+ else if(b.id==='next'){resolve();return}
+ else if(b.id==='again'){G=fresh();initItems();G.started=true}
+ else if(b.id==='copyq'||b.id==='copye'){const st=stats(G),t=b.id==='copyq'?'Questions à poser aux candidats sur l’énergie :\n'+QS.map((q,i)=>`${i+1}. ${q}`).join('\n'):`Bonjour,\n\nJ’ai joué à « France 2050 : à vous de diriger », un petit jeu qui simule la sortie du pétrole et du gaz en France d’ici 2050. J’ai ramené le pétrole et le gaz à ${f((1-st.indep)*100)} % de l’énergie consommée.\n\nJe serais curieux de connaître votre score, et surtout votre plan : comment réduire notre dépendance au pétrole et au gaz importés, avec quel calendrier et quel financement ?\n\nBien à vous.`;navigator.clipboard.writeText(t).then(()=>$('copied').textContent=b.id==='copye'?'Message copié. Ajoutez le lien du jeu avant de l’envoyer.':'Questions copiées.',()=>$('copied').textContent='Copie impossible ici.');return}
+ else if(b.id==='share'){const s=stats(G);navigator.clipboard.writeText(`France 2050 : j’ai amené le pétrole et le gaz à ${f((1-s.indep)*100)} % de l’énergie consommée, avec ${f(G.pop)} % de popularité. Et toi ?`).then(()=>$('shared').textContent='Copié.',()=>$('shared').textContent='Copie impossible ici.');return}
+ else if(b.dataset.a){const a=A[b.dataset.a],n=(G.orders[a.id]||0)+(+b.dataset.d);G.orders[a.id]=Math.max(0,Math.min(a.max,n))}
+ render();snap();
+});
+/* ----- vues et sauvegarde ----- */
+function show(){const v=location.hash==='#mon-mode-de-vie'?'moi':'jeu';$('v-jeu').hidden=v!=='jeu';$('v-moi').hidden=v!=='moi';document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+addEventListener('hashchange',()=>{show();snap()});
+const hot=window.claude?.hot;
+function snap(){hot?.snapshot(()=>({g:G,calc:window.APP?.read()}))}
+document.addEventListener('input',snap);
+function start(d){if(d&&d.g)G=d.g;if(d&&d.calc&&window.APP)window.APP.write(d.calc);show();render()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
